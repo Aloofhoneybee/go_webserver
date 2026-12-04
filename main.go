@@ -26,7 +26,10 @@ func main() {
 	http.HandleFunc("GET /ring", info)
 	http.HandleFunc("GET /guests", getGuests)
 
-	http.ListenAndServe(":8080", nil)
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		fmt.Printf("%v error starting server ", err)
+	}
 }
 
 // info tells us what this webserver does when you send a get request to /ring
